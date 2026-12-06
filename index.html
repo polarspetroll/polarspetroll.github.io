@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>polarOS</title>
+<title>Arian Firoozfar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -225,6 +225,14 @@ body[data-wp="mono"] #wall i:nth-child(3){background:#566072}
 .crow .ic{width:38px;height:38px;flex:none}
 .crow small{display:block;color:var(--sub)}
 .crow .go{margin-left:auto;color:var(--sub);font-size:12px}
+.sk{display:flex;flex-direction:column;height:100%}
+.skbar{padding:12px 16px;border-bottom:1px solid var(--line);flex:none}
+.skbar input{width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font:inherit;outline:0;user-select:text}
+.skbar input:focus{border-color:var(--accent)}
+.skl{flex:1;overflow:auto;padding:6px 18px 18px;display:grid;gap:14px;align-content:start}
+.skl section{padding-top:12px}
+.skl h3{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--sub);margin-bottom:8px}
+.skl .none{color:var(--sub);padding:20px 0}
 .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);padding:7px 16px;border-radius:99px;background:var(--glass-strong);border:1px solid var(--line);z-index:9700;animation:pop .15s ease-out}
 </style>
 
@@ -257,6 +265,21 @@ var PROJECTS=[
  {n:"LocalCloud",l:"Go",d:""},{n:"randbalancer",l:"Ruby",d:""},{n:"ciprand",l:"Go",d:""},{n:"backupcli",l:"Shell",d:""},{n:"CryptoKeychain",l:"C++",d:""}
 ];
 
+var SKILLS=[
+ ["Programming",["Python","SQL","R","Java","C++","Go","JavaScript","TypeScript"]],
+ ["Artificial Intelligence",["Generative AI","LLMs","AI Agents","RAG","MCP","Prompt Engineering","LLM Evaluation","Fine-Tuning","LoRA/QLoRA","DPO"]],
+ ["Machine Learning",["PyTorch","Hugging Face","Scikit-learn","XGBoost","K-Means","Classification","Clustering","Computer Vision","NLP"]],
+ ["Data Analytics",["Exploratory Data Analysis","Data Cleaning","Data Visualization","Data Validation","Data Reconciliation","Feature Engineering"]],
+ ["Business Intelligence",["Power BI","Tableau","Excel","DAX","Power Query","KPI Dashboards"]],
+ ["Statistical Analysis",["A/B Testing","Hypothesis Testing","Regression","ANOVA","Power Analysis","Experimental Design"]],
+ ["Business Analysis",["Requirements Gathering","Stakeholder Interviews","Process Documentation","User Stories","Agile/Scrum","Root Cause Analysis"]],
+ ["Software Engineering",["REST APIs","FastAPI","React","Object-Oriented Programming","Automated Testing","Distributed Systems"]],
+ ["Cloud & DevOps",["AWS","Docker","Kubernetes","Terraform","CI/CD","GitHub Actions","Linux","Git"]],
+ ["Databases",["PostgreSQL","Redis","BigQuery","IBM Db2"]],
+ ["Data Engineering",["Data Pipelines","Web Scraping","Pandas","NumPy","Polars","Workflow Automation"]],
+ ["Mainframe Technology",["IBM Z","COBOL","JCL"]],
+ ["Leadership",["Team Leadership","Recruitment","Project Coordination","Mentorship","Stakeholder Communication"]]
+];
 function syncNote(){return SYNC?"Synced from GitHub on "+SYNC+". Updates automatically every few hours.":"Snapshot from Dec 6, 2026."}
 function load(){return fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d.projects&&d.projects.length)PROJECTS=d.projects;if(d.langs&&d.langs.length)LANGS=d.langs;if(d.tiles&&d.tiles.length)TILES=d.tiles;if(d.generated)SYNC=d.generated}).catch(function(){})}
 
@@ -270,9 +293,10 @@ var GL={
  settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9"/>',
  github:'<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
  linkedin:'<path d="M6 9v10M6 5.5v.01M10.5 19v-6.2c0-2.2 1.3-3.5 3.2-3.5s2.8 1.3 2.8 3.4V19M10.5 9.5V19"/>',
+ skills:'<path d="M12 3l2.3 5.4 5.7.5-4.3 3.8 1.3 5.6L12 15.4 7 18.3l1.3-5.6L4 8.9l5.7-.5z"/>',
  file:'<path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v4h4M9 12h6M9 16h6"/>'
 };
-var GR={about:["#4f8cff","#7b4dff"],projects:["#3ab0ff","#1f6feb"],terminal:["#2b3140","#0c0f16"],stats:["#2ed3a1","#0b8f9c"],contact:["#ff8a5c","#e5445f"],settings:["#9aa3b8","#586174"],github:["#3a3f4b","#14171d"],linkedin:["#2b88d8","#0a5aa3"],file:["#f2f4f8","#b7bfd0"]};
+var GR={about:["#4f8cff","#7b4dff"],projects:["#3ab0ff","#1f6feb"],terminal:["#2b3140","#0c0f16"],stats:["#2ed3a1","#0b8f9c"],contact:["#ff8a5c","#e5445f"],settings:["#9aa3b8","#586174"],github:["#3a3f4b","#14171d"],linkedin:["#2b88d8","#0a5aa3"],file:["#f2f4f8","#b7bfd0"],skills:["#ffb347","#f0562d"]};
 function icon(k,cls){
   var g=GR[k]||GR.file,id="g"+Math.random().toString(36).slice(2,7),dark=(k==="file")?"#2b3140":"#fff";
   return '<svg class="ic '+(cls||"")+'" viewBox="0 0 64 64"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+g[0]+'"/><stop offset="1" stop-color="'+g[1]+'"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#'+id+')"/><rect x="2.5" y="2.5" width="59" height="59" rx="14.5" fill="none" stroke="rgba(255,255,255,.35)"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="'+dark+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(GL[k]||GL.file)+'</g></svg>';
@@ -284,11 +308,12 @@ var APPS={
  about:{t:"About",w:760,h:470,r:aboutApp},
  projects:{t:"Projects",w:820,h:520,r:projectsApp},
  terminal:{t:"Terminal",w:640,h:420,r:termApp},
+ skills:{t:"Skills",w:760,h:520,r:skillsApp},
  stats:{t:"Stats",w:660,h:470,r:statsApp},
  contact:{t:"Contact",w:460,h:380,r:contactApp},
  settings:{t:"Settings",w:520,h:360,r:settingsApp}
 };
-var DOCK=["about","projects","terminal","stats","contact","|","settings"];
+var DOCK=["about","skills","projects","terminal","stats","contact","|","settings"];
 var mobile=function(){return innerWidth<=720};
 
 function openApp(id,arg){
@@ -342,10 +367,10 @@ function dragWin(w){
 
 /* ---------- apps ---------- */
 function aboutApp(w){
-  w.body.innerHTML='<div class="about"><aside><div class="avatar">AF</div><h1>Arian Firoozfar</h1><div class="sub">polarspetroll</div><div class="kv"><span>Studying</span><span>MSc Business Analytics</span><span>School</span><span>Ivey Business School</span><span>Based in</span><span>Ontario, Canada</span><span>Focus</span><span>Backend, networks, applied AI</span></div></aside><main>'+
-  '<h2>Hello</h2><p>I study business analytics at Ivey and write software for fun and for research. My undergraduate thesis in computer science looked at DNS signaling for emergency communications in networks that are censored.</p><p>Most of my code is Go and Python, with detours into Ruby, C++, Shell and one COBOL batch job. I like projects that touch hardware, like Raspberry Pi GPIO and I2C displays.</p>'+
-  '<h2>Interests</h2><div class="chips"><span class="chip hl">Networking</span><span class="chip hl">Security</span><span class="chip hl">Backend systems</span><span class="chip">Applied AI</span><span class="chip">Data analytics</span><span class="chip">Embedded</span></div>'+
-  '<h2>Try this</h2><p>Open the <a href="#" data-app="terminal">Terminal</a> and type <code>help</code>, or press <b>Ctrl+K</b> to search everything.</p></main></div>';
+  w.body.innerHTML='<div class="about"><aside><div class="avatar">AF</div><h1>Arian Firoozfar</h1><div class="sub">Data, AI and software</div><div class="kv"><span>Studying</span><span>MSc Business Analytics</span><span>School</span><span>Ivey Business School</span><span>Based in</span><span>Ontario, Canada</span><span>Focus</span><span>AI, data, backend, networks</span></div></aside><main>'+
+  '<h2>Hello</h2><p>I study business analytics at Ivey and build software, data and AI systems. My undergraduate thesis in computer science looked at DNS signaling for emergency communications in networks that are censored.</p><p>My work spans LLM and agent systems, machine learning, analytics and BI, and backend and cloud engineering. Most of my public code is Go and Python, plus a COBOL batch job on the mainframe side. I also like projects that touch hardware, like Raspberry Pi GPIO and I2C displays.</p>'+
+  '<h2>Interests</h2><div class="chips"><span class="chip hl">Networking</span><span class="chip hl">Security</span><span class="chip hl">Backend systems</span><span class="chip hl">Applied AI</span><span class="chip">Data analytics</span><span class="chip">Cloud and DevOps</span><span class="chip">Mainframe</span><span class="chip">Embedded</span></div>'+
+  '<h2>Try this</h2><p>Browse my <a href="#" data-app="skills">Skills</a>, open the <a href="#" data-app="terminal">Terminal</a> and type <code>help</code>, or press <b>Ctrl+K</b> to search everything.</p></main></div>';
 }
 function projectsApp(w){
   var filter="all";
@@ -357,6 +382,20 @@ function projectsApp(w){
     w.body.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){filter=b.dataset.f;draw()}});
   }
   filter="feat";draw();
+}
+function skillsApp(w){
+  w.body.innerHTML='<div class="sk"><div class="skbar"><input id="skq" placeholder="Filter skills" autocomplete="off" spellcheck="false" aria-label="Filter skills"></div><div class="skl"></div></div>';
+  var list=$(".skl",w.body),q=$("#skq",w.body);
+  function draw(){
+    var t=q.value.trim().toLowerCase(),n=0;
+    list.innerHTML=SKILLS.map(function(c){
+      var items=c[1].filter(function(x){return !t||x.toLowerCase().indexOf(t)>=0||c[0].toLowerCase().indexOf(t)>=0});
+      if(!items.length)return "";n+=items.length;
+      return '<section><h3>'+esc(c[0])+'</h3><div class="chips">'+items.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("")+'</div></section>';
+    }).join("")||'<p class="none">No skills match.</p>';
+  }
+  q.addEventListener("input",draw);draw();
+  w.onArg=function(){q.focus()};
 }
 function statsApp(w){
   var tiles=TILES.map(function(t){return '<div class="tile"><b data-n="'+t[1]+'">0</b><span>'+t[0]+'</span></div>'}).join("");
@@ -388,13 +427,13 @@ function setAccent(c){document.documentElement.style.setProperty("--accent",c);t
 /* ---------- terminal ---------- */
 function termApp(w){
   var started=Date.now(),hist=[],hi=0;
-  var FILES={"about.txt":"Arian Firoozfar. MSc Business Analytics at Ivey Business School, Western University.\nUndergrad CS thesis on DNS signaling for emergency communications in censored networks.\nBuilds with Go and Python. Likes hardware.","skills.txt":"Languages : Python, Go, Ruby, C++, Shell, COBOL, HTML/CSS\nData      : PostgreSQL, analytics\nInfra     : Linux, k3s, EC2\nHardware  : Raspberry Pi GPIO, I2C displays, Pico","contact.txt":"github   : "+GH.slice(0,-1)+"\nlinkedin : "+LINKEDIN+"\nemail    : "+EMAIL};
-  w.body.innerHTML='<div class="term"><div class="o" id="tout"></div><div class="row"><span class="p">guest@polaros</span><span class="d">~$</span><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input"></div></div>';
+  var FILES={"about.txt":"Arian Firoozfar. MSc Business Analytics at Ivey Business School, Western University.\nUndergrad CS thesis on DNS signaling for emergency communications in censored networks.\nBuilds with Go and Python. Likes hardware.","skills.txt":SKILLS.map(function(c){return (c[0]+"                        ").slice(0,24)+c[1].join(", ")}).join("\n"),"contact.txt":"github   : "+GH.slice(0,-1)+"\nlinkedin : "+LINKEDIN+"\nemail    : "+EMAIL};
+  w.body.innerHTML='<div class="term"><div class="o" id="tout"></div><div class="row"><span class="p">guest@arianos</span><span class="d">~$</span><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input"></div></div>';
   var out=$("#tout",w.body),inp=$("#tin",w.body),box=$(".term",w.body);
   function print(h){var d=document.createElement("div");d.className="o";d.innerHTML=h;out.appendChild(d);box.scrollTop=box.scrollHeight}
   function pl(n){var p=PROJECTS.filter(function(x){return x.n.toLowerCase()===n.toLowerCase()})[0];return p}
   var CMD={
-   help:function(){print('<span class="a">Commands</span>\n  about, skills, contact   print info\n  projects                 list projects\n  ls [projects]            list files\n  cat &lt;file&gt;              read a file or project\n  open &lt;app&gt;              about, projects, stats, contact, settings\n  wallpaper &lt;name&gt;        aurora, dusk, mono\n  neofetch, whoami, date, echo, history, clear, exit\n<span class="d">Tab completes. Up and down browse history.</span>')},
+   help:function(){print('<span class="a">Commands</span>\n  about, skills, contact   print info (Skills app: open skills)\n  projects                 list projects\n  ls [projects]            list files\n  cat &lt;file&gt;              read a file or project\n  open &lt;app&gt;              about, skills, projects, stats, contact, settings\n  wallpaper &lt;name&gt;        aurora, dusk, mono\n  neofetch, whoami, date, echo, history, clear, exit\n<span class="d">Tab completes. Up and down browse history.</span>')},
    about:function(){print(esc(FILES["about.txt"]))},
    skills:function(){print(esc(FILES["skills.txt"]))},
    contact:function(){print(esc(FILES["contact.txt"]))},
@@ -407,13 +446,13 @@ function termApp(w){
    projects:function(){print(PROJECTS.map(function(p){return '<span class="a">'+esc(p.n)+'</span> <span class="d">'+esc(p.l)+(p.f?" *":"")+'</span>'}).join("\n")+'\n<span class="d">* featured. cat &lt;name&gt; for details.</span>')},
    ls:function(a){if(a[0]==="projects"||a[0]==="projects/")print(PROJECTS.map(function(p){return esc(p.n)}).join("  "));else print('<span class="a">projects/</span>  about.txt  skills.txt  contact.txt')},
    cat:function(a){var n=a[0]||"";if(FILES[n])return print(esc(FILES[n]));var m=n.replace(/^projects\//,""),p=pl(m);if(p)return print('<span class="a">'+esc(p.n)+'</span> ('+esc(p.l)+')\n'+esc(p.d||"No description yet.")+'\n<a href="'+GH+esc(p.n)+'" target="_blank" rel="noopener">'+GH+esc(p.n)+'</a>');print('<span class="e">cat: '+esc(n||"missing operand")+': No such file</span>')},
-   open:function(a){var n=(a[0]||"").toLowerCase();if(APPS[n]&&n!=="terminal"){openApp(n);print("Opening "+n+"...")}else print('<span class="e">open: unknown app. Try about, projects, stats, contact, settings.</span>')},
+   open:function(a){var n=(a[0]||"").toLowerCase();if(APPS[n]&&n!=="terminal"){openApp(n);print("Opening "+n+"...")}else print('<span class="e">open: unknown app. Try about, skills, projects, stats, contact, settings.</span>')},
    wallpaper:function(a){if(["aurora","dusk","mono"].indexOf(a[0])>=0){setWp(a[0]);print("Wallpaper set to "+a[0])}else print("usage: wallpaper aurora|dusk|mono")},
-   neofetch:function(){var s=Math.floor((Date.now()-started)/1000);print('<span class="a">guest</span>@<span class="a">polaros</span>\n-------------\n<span class="a">OS</span>        polarOS 1.0 (runs in your browser)\n<span class="a">Host</span>      GitHub Pages\n<span class="a">Shell</span>     pshell\n<span class="a">Uptime</span>    '+s+' s\n<span class="a">Languages</span> Python, Go, Ruby, C++\n<span class="a">Location</span>  Ontario, Canada\n<span class="a">Theme</span>     '+esc(document.body.dataset.wp)+'\n<span class="e">&#9608;&#9608;</span><span class="w">&#9608;&#9608;</span><span class="p">&#9608;&#9608;</span><span class="a">&#9608;&#9608;</span>')},
+   neofetch:function(){var s=Math.floor((Date.now()-started)/1000);print('<span class="a">guest</span>@<span class="a">arianos</span>\n-------------\n<span class="a">OS</span>        ArianOS 1.0 (runs in your browser)\n<span class="a">Host</span>      GitHub Pages\n<span class="a">Shell</span>     pshell\n<span class="a">Uptime</span>    '+s+' s\n<span class="a">Languages</span> Python, Go, Ruby, C++\n<span class="a">Location</span>  Ontario, Canada\n<span class="a">Theme</span>     '+esc(document.body.dataset.wp)+'\n<span class="e">&#9608;&#9608;</span><span class="w">&#9608;&#9608;</span><span class="p">&#9608;&#9608;</span><span class="a">&#9608;&#9608;</span>')},
    sudo:function(){print("guest is not in the sudoers file. This incident will be reported.")}
   };
   function run(line){
-    print('<span class="p">guest@polaros</span> <span class="d">~$</span> '+esc(line));
+    print('<span class="p">guest@arianos</span> <span class="d">~$</span> '+esc(line));
     if(!line.trim())return;hist.push(line);hi=hist.length;
     var parts=line.trim().split(/\s+/),c=parts.shift().toLowerCase();
     if(/^rm$/.test(c)&&/-rf/.test(parts.join(" ")))return print("Nice try.");
@@ -429,7 +468,7 @@ function termApp(w){
     else if(e.key==="l"&&e.ctrlKey){e.preventDefault();CMD.clear()}
   });
   box.addEventListener("click",function(){if(!getSelection().toString())inp.focus()});
-  print('<span class="a">polarOS 1.0</span> terminal. Type <b>help</b> to see what you can do.\n');
+  print('<span class="a">ArianOS 1.0</span> terminal. Type <b>help</b> to see what you can do.\n');
   setTimeout(function(){inp.focus()},60);
   w.onArg=function(){inp.focus()};
 }
@@ -483,7 +522,7 @@ function toast(m){var t=document.createElement("div");t.className="toast";t.text
 /* ---------- system menu ---------- */
 var pop=$("#menu-pop"),logo=$("#logo-btn");
 function menu(){
-  pop.innerHTML='<button data-a="about">About polarOS</button><hr><button data-a="settings">Settings...</button><button data-a="spot">Search<span>Ctrl K</span></button><hr><button data-a="closeall">Close all windows</button><button data-a="sleep">Sleep</button><button data-a="restart">Restart</button>';
+  pop.innerHTML='<button data-a="about">About ArianOS</button><hr><button data-a="settings">Settings...</button><button data-a="spot">Search<span>Ctrl K</span></button><hr><button data-a="closeall">Close all windows</button><button data-a="sleep">Sleep</button><button data-a="restart">Restart</button>';
   pop.classList.add("show");logo.classList.add("open");
 }
 function closeMenu(){pop.classList.remove("show");logo.classList.remove("open")}
