@@ -1,0 +1,299 @@
+{
+ "generated": "2026-12-06",
+ "tiles": [
+  [
+   "Public repos",
+   37
+  ],
+  [
+   "Stars earned",
+   90
+  ],
+  [
+   "Forks",
+   13
+  ],
+  [
+   "Followers",
+   13
+  ]
+ ],
+ "langs": [
+  [
+   "Python",
+   37.9
+  ],
+  [
+   "Go",
+   27.5
+  ],
+  [
+   "HTML",
+   8.1
+  ],
+  [
+   "CSS",
+   7.6
+  ],
+  [
+   "COBOL",
+   4.0
+  ],
+  [
+   "Ruby",
+   3.6
+  ],
+  [
+   "C++",
+   2.3
+  ],
+  [
+   "Shell",
+   1.9
+  ],
+  [
+   "Other",
+   7.2
+  ]
+ ],
+ "projects": [
+  {
+   "n": "dns-signaling-thesis",
+   "l": "Python",
+   "f": 1,
+   "d": "Undergraduate Computer Science thesis at Western University evaluating spoofed-source DNS signaling for emergency communications in censorship-modeled networks through controlled experiments, network security analysis, and machine learning-based detection.",
+   "s": 0
+  },
+  {
+   "n": "ttc-ghost-bus",
+   "l": "Go",
+   "f": 1,
+   "d": "Counts TTC ghost trips: Go poller + PostgreSQL on k3/EC2",
+   "s": 0
+  },
+  {
+   "n": "vetvoice-ai",
+   "l": "Python",
+   "f": 1,
+   "d": "AI phone receptionist for a vet clinic: books, reschedules and cancels appointments by voice. Claude Haiku 4.5, LiveKit, Deepgram, ElevenLabs, MCP tools, PostgreSQL, Twilio.",
+   "s": 0
+  },
+  {
+   "n": "payment-reconciliation",
+   "l": "COBOL",
+   "f": 1,
+   "d": "Matches 50k payments between bank and ERP ledgers, finds planted exceptions, measures accuracy, runs the same job as a COBOL batch",
+   "s": 0
+  },
+  {
+   "n": "CryptoKeychain",
+   "l": "C++",
+   "f": 0,
+   "d": "Crypto Keychain",
+   "s": 0
+  },
+  {
+   "n": "EmailTracker",
+   "l": "Go",
+   "f": 0,
+   "d": "External Image Tracking Pixel",
+   "s": 14
+  },
+  {
+   "n": "gopio",
+   "l": "Go",
+   "f": 0,
+   "d": "Raspberry pi GPIO controller package(CGO)",
+   "s": 16
+  },
+  {
+   "n": "PCRemoteMonitor",
+   "l": "Go",
+   "f": 0,
+   "d": "A monitoring service including mobile app",
+   "s": 0
+  },
+  {
+   "n": "LiquidCrystalRPI",
+   "l": "Go",
+   "f": 0,
+   "d": "Liquid Crystal LCD Library(I\u00b2C)",
+   "s": 7
+  },
+  {
+   "n": "P2P_energy_trading_demo",
+   "l": "Go",
+   "f": 0,
+   "d": "Peer-to-Peer energy trading device using raspberry pi",
+   "s": 1
+  },
+  {
+   "n": "plant_feeder",
+   "l": "C++",
+   "f": 0,
+   "d": "",
+   "s": 1
+  },
+  {
+   "n": "LocalCloud",
+   "l": "Go",
+   "f": 0,
+   "d": "web app interface for local NAS access",
+   "s": 1
+  },
+  {
+   "n": "bad_pico",
+   "l": "Shell",
+   "f": 0,
+   "d": "execute any commands on any computer using a USB stick",
+   "s": 7
+  },
+  {
+   "n": "Group-Mail",
+   "l": "Go",
+   "f": 0,
+   "d": "mass email sender",
+   "s": 0
+  },
+  {
+   "n": "TGShop",
+   "l": "Go",
+   "f": 0,
+   "d": "Telegram bot  with  web interface  +  Caching functionality",
+   "s": 2
+  },
+  {
+   "n": "EscapeAPI",
+   "l": "Ruby",
+   "f": 0,
+   "d": "An API for escaping different kind of queries",
+   "s": 13
+  },
+  {
+   "n": "randbalancer",
+   "l": "Ruby",
+   "f": 0,
+   "d": "http loadbalancer",
+   "s": 0
+  },
+  {
+   "n": "ciprand",
+   "l": "Go",
+   "f": 0,
+   "d": "random string generator API",
+   "s": 16
+  },
+  {
+   "n": "backupcli",
+   "l": "Shell",
+   "f": 0,
+   "d": "CLI backup tool",
+   "s": 0
+  },
+  {
+   "n": "gocolor",
+   "l": "Go",
+   "f": 0,
+   "d": "colorize package for golang",
+   "s": 1
+  },
+  {
+   "n": "pixelrb",
+   "l": "Ruby",
+   "f": 0,
+   "d": "file uploading script powered by pixeldrain",
+   "s": 2
+  },
+  {
+   "n": "urlshortbot",
+   "l": "Go",
+   "f": 0,
+   "d": "telegram URL Shortner Bot",
+   "s": 0
+  },
+  {
+   "n": "shorturl",
+   "l": "CSS",
+   "f": 0,
+   "d": "URL Shortner",
+   "s": 0
+  },
+  {
+   "n": "gocrprice",
+   "l": "Go",
+   "f": 0,
+   "d": "Crypto currency price notifier",
+   "s": 0
+  },
+  {
+   "n": "mvsort",
+   "l": "Ruby",
+   "f": 0,
+   "d": "CLI numerical file sort tool",
+   "s": 1
+  },
+  {
+   "n": "mvrand",
+   "l": "Go",
+   "f": 0,
+   "d": "",
+   "s": 0
+  },
+  {
+   "n": "one-way-note",
+   "l": "Go",
+   "f": 0,
+   "d": "Disposable note",
+   "s": 1
+  },
+  {
+   "n": "Ticket-webapp",
+   "l": "HTML",
+   "f": 0,
+   "d": "",
+   "s": 2
+  },
+  {
+   "n": "VulnLogin",
+   "l": "CSS",
+   "f": 0,
+   "d": "Vulnerable login form",
+   "s": 1
+  },
+  {
+   "n": "webGPIO",
+   "l": "HTML",
+   "f": 0,
+   "d": "raspberrypi light controller with web interface",
+   "s": 0
+  },
+  {
+   "n": "crprice",
+   "l": "Ruby",
+   "f": 0,
+   "d": "currency price checker including mail notifier and database",
+   "s": 0
+  },
+  {
+   "n": "macchanger",
+   "l": "Ruby",
+   "f": 0,
+   "d": "mac address changer",
+   "s": 0
+  },
+  {
+   "n": "d3pen",
+   "l": "Go",
+   "f": 0,
+   "d": "automatic tool for finding dependency confusion vulnerabilities",
+   "s": 0
+  },
+  {
+   "n": "kabout",
+   "l": "Ruby",
+   "f": 0,
+   "d": "",
+   "s": 0
+  }
+ ]
+}
